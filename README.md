@@ -15,6 +15,7 @@ Older versions of this project used tessaract and argostranslate to do the job b
 1. Copy config-example.json to config.json `cp config-example.json config.json`
 2. Configure the server via editing config.json
     - The LLAMA_URL value uses completion endpoints, check your model provider's api docs for more details.
+    - Online providers aren't supported currently due to the API key not being implemented
 3. Set up a virtual environment `python -m venv venv/`
 4. Activate the virtual environment `source venv/bin/activate`
 5. Install the requirements `pip -r requirements.txt`
