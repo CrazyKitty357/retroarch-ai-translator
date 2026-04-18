@@ -1,0 +1,7 @@
+{
+  "LLAMA_URL": "http://localhost:8080/v1/chat/completions",
+  "LLAMA_APIKEY": "",
+  "LLAMA_MODEL": "model",
+  "PORT": 4404,
+  "FONT_SIZE": 12
+}
