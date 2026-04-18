@@ -16,6 +16,7 @@ LLAMA_MODEL = config.get("LLAMA_MODEL")
 LLAMA_APIKEY = config.get("LLAMA_APIKEY")
 PORT = config.get("PORT")
 FONT_SIZE = config.get("FONT_SIZE")
+DEBUG = config.get("DEBUG")
 
 def get_font(size=24):
     try:
@@ -80,13 +81,17 @@ def handle():
     if not img_b64:
         return jsonify({"image": ""}), 400
 
-    # with open("./image.png", "wb") as f:
-        # f.write(base64.b64decode(img_b64))
+    if DEBUG == True:
+        print("[DEBUG]: saving testimage to ./testimage.png...")
+        with open("./testimage.png", "wb") as f:
+            f.write(base64.b64decode(img_b64))
+        print("[DEBUG]: Test image saved.")
 
     src = request.args.get("source_lang", body.get("source_lang", "ja"))
     tgt = request.args.get("target_lang", body.get("target_lang", "en"))
 
-    # print(f"{src} -> {tgt}")
+    if DEBUG == True:
+        print(f"[DEBUG]: translating {src} to {tgt}")
 
     try:
         img = Image.open(io.BytesIO(base64.b64decode(img_b64))).convert("RGB")
