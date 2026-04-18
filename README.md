@@ -13,20 +13,43 @@ Older versions of this project used tessaract and argostranslate to do the job b
 
 ## Setting up and running the server
 1. Copy config-example.json to config.json `cp config-example.json config.json`
+
 2. Configure the server via editing config.json
     - The LLAMA_URL value uses completion endpoints, check your model provider's api docs for more details.
     - Online providers aren't supported currently due to the API key not being implemented
+
 3. Set up a virtual environment `python -m venv venv/`
+
 4. Activate the virtual environment `source venv/bin/activate`
+
 5. Install the requirements `pip -r requirements.txt`
+
 6. Run the server `python server.py`
+
+## Setting up llama.cpp
+1. Download llama.cpp `https://github.com/ggml-org/llama.cpp/wiki`
+    - you can also [build from source](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
+
+2. download a model ([here's the gemma 4 model I used during testing](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/blob/main/gemma-4-E2B-it-Q8_0.gguf))
+
+3. download the model's mmproj ([here's gemma 4's](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/blob/main/mmproj-BF16.gguf)) **It has to be compatible with the model you just downloaded.**
+
+4. run llama-server
+```
+./build/bin/llama-server -ngl 100 --mmproj "model_mmproj.gguf" --model "model.gguf" --port <whatever you want>
+```
 
 ## Setting it up in retroarch
 1. go to settings -> accessibility -> AI Service
+
 2. enable "AI service"
-3. change the AI Service Output to "Image Mode" (Speech and Narrator modes are unsupported)
+
+3. change the AI Service Output to "Image Mode" (Speech and Narrator modes are currently unsupported)
+
 4. Set "Source Language" to the game's language
+
 5. Set "Target Language" to whatever language you want.
+
 6. To use it in games hit F12 (or whatever keybind set in settings -> input -> hotkeys -> AI Service) to start translating. Once you get your translation hit F12 again to continue playing your game.
 
 ## Local Usage Recomendations
