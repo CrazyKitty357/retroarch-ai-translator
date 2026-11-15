@@ -7,7 +7,7 @@ A locally hostable translation service for Retroarch that uses AI (Vision-Capabl
 the translator in action  
 
 ## Backstory
-Retroarch has built-in "AI" translation/screen reading tools, this was made before the widespread usage of LLMs (added in retroarch release 1.8.9, [here's a blog post talking about it](https://www.retroarch.net/2020/06/retroarch-189-released.html)). The options that are recommended by libretro all require a paid API key ([taken from this article](https://www.retroarch.net/2020/01/retroarch-ai-service.html)). I made this because I didn't want to pay money or constantly have my phone out using google lens to translate text while I play out of region games.
+Retroarch has built-in "AI" translation/screen reading tools, this was made before the widespread usage of LLMs (added in retroarch release 1.8.9, [here's a blog post talking about it](https://web.archive.org/web/20260218023131/https://www.retroarch.net/2020/06/retroarch-189-released.html)). The options that are recommended by libretro all require a paid API key ([taken from this article](https://web.archive.org/web/20260729154016/https://www.retroarch.net/2020/01/retroarch-ai-service.html)). I made this because I didn't want to pay money or constantly have my phone out using google lens to translate text while I play out of region games.
 
 Older versions of this project used tessaract and argostranslate to do the job but I ultimately setteled with MMLLMs because it blew my expectations out of the water (my bar was on the floor and it somehow got on par with google translate).
 
